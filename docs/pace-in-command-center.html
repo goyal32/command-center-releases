@@ -134,7 +134,7 @@ pre{background:var(--field);border:1px solid var(--line);border-radius:10px;padd
 <h2>Command Center already has every input</h2>
 <p>Report Brain already sorts each import into a role. Each Pace to Finish input lines up with one of them.</p>
 <table class="stack"><thead><tr><th>Pace to Finish asks for</th><th>Command Center already has</th><th>Used for</th></tr></thead><tbody id="map"></tbody></table>
-<div class="warnbox"><b>One thing to check first.</b> Pace to Finish reads the Edgenuity <i>course report PDF</i>, which lists every activity with its estimated and actual minutes. That is how it gets "hours left" and the student's own pace factor. If Command Center's Edgenuity export only has % complete, target % and time spent, use the fallback: hours left ≈ (100 − % complete) × course hours ÷ 100, from a course-size table. Pace to Finish already keeps one for its "not paced" courses.</div>
+<div class="warnbox"><b>Checked in the Command Center code.</b> Command Center already fetches each student's Edgenuity <i>Progress Report</i> (one click, in the teacher's own session) and parses % complete, target %, target date, Edgenuity's estimated time left and activities left. That covers the headline numbers, status, email tone and ALE note. Pace to Finish reads a different page, the <i>Course Report</i>, which lists every activity with its submitted date and minutes spent. Only that page can draw the "hours worked each week" bars and the student's own-pace adjustment, so Command Center needs one more fetch, built like its Progress Report one.</div>
 </div></section>
 
 <section id="flow"><div class="wrap">
@@ -254,7 +254,7 @@ const F=[
 $('feat').innerHTML=F.map(([c,t,l])=>`<div class="box"><h3><span class="dot" style="background:${c}"></span>${t}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
 const M=[
- ['Edgenuity course report PDFs','COURSE_ENROLLMENT rows (Edgenuity, matched by student_number / External ID)','% complete, target %, time spent, target date, hours left'],
+ ['Edgenuity course report PDFs','Progress Report fetch (already built) for totals; Course Report fetch (to add) for week-by-week history','% complete, target %, target date, hours and activities left; hours worked each week'],
  ['ALE Learning Plan page (Ctrl+S)','LEARNING_PLAN role (ALE student enrollment)','New-student courses, term, guardian and contact details for the handout'],
  ['Export Excel (Color) of behind-pace students','The Students list itself, with Advisor, Quick view and PLC View filters','The concerns queue, built live instead of from a weekly file'],
  ['Last student contact column in the export','CONTACT_LOG role (contact events, WEEKLY_CONTACT and ONE_WAY_CONTACT rules)','Contact gap tag, Interventions column, auto-ticking Emailed and ALE'],
